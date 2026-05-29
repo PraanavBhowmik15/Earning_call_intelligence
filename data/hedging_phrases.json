@@ -1,0 +1,68 @@
+{
+  "description": "Hedging / uncertainty / evasion phrase lexicon adapted from Loughran-McDonald financial sentiment dictionary and academic literature on CFO speech patterns.",
+  "categories": {
+    "uncertainty": [
+      "we believe", "we think", "it appears", "it seems", "we expect",
+      "we anticipate", "we estimate", "roughly", "approximately", "around",
+      "in the ballpark", "more or less", "give or take", "somewhat",
+      "possibly", "perhaps", "likely", "probable", "probably",
+      "could", "may", "might", "should", "would",
+      "potentially", "uncertain", "subject to", "depending on", "contingent on",
+      "ambiguous", "unclear", "tentative", "hopefully", "ideally"
+    ],
+    "weak_modal": [
+      "we hope", "we aim", "we intend", "we target", "we are working to",
+      "our goal is", "we are striving", "we aspire", "we are positioned to",
+      "we are on track to", "we feel good about", "we feel confident",
+      "we're comfortable with", "we're pleased with", "we're encouraged by"
+    ],
+    "deflection": [
+      "as we said", "as we mentioned", "like we said", "going back to",
+      "what I would say is", "the way I would characterize",
+      "the way we think about it", "let me reframe", "let me step back",
+      "taking a step back", "zooming out", "at a high level",
+      "broadly speaking", "directionally", "qualitatively", "philosophically"
+    ],
+    "non_commitment": [
+      "not prepared to comment", "won't comment on", "won't speculate",
+      "won't get into", "won't break that out", "not going to provide",
+      "we don't guide to", "we don't break out", "we don't disclose",
+      "beyond the scope", "outside of what we", "not something we",
+      "premature to", "too early to", "too soon to"
+    ],
+    "delay": [
+      "we'll circle back", "we'll get back to you", "we'll have more to say",
+      "we'll share more", "stay tuned", "more details on our next call",
+      "more to come", "we'll update", "as we said on the last call",
+      "we'll have more color", "we'll be more specific"
+    ],
+    "negative_intensifier": [
+      "challenging", "difficult", "choppy", "soft", "softer",
+      "headwinds", "pressure", "constrained", "compressed",
+      "macro uncertainty", "macroeconomic headwinds", "cautious",
+      "prudent", "disciplined", "measured", "tempered",
+      "moderating", "decelerating", "normalizing", "digesting"
+    ],
+    "evasion_qa": [
+      "that's a great question", "great question", "thanks for the question",
+      "appreciate the question", "let me take that one", "let me address that",
+      "I think the best way to think about",
+      "I'd rather not speculate", "I don't want to speculate",
+      "we prefer not to comment", "we're not in a position to",
+      "I'll let Tim address that", "I'll let the CFO address that",
+      "as I mentioned earlier", "as I said earlier", "to your earlier point"
+    ],
+    "certainty_decrease": [
+      "we originally expected", "previously we had said", "at the time we thought",
+      "our prior guidance", "when we last spoke", "coming into the year",
+      "heading into the quarter", "at the start of the year"
+    ]
+  },
+  "speaker_specific": {
+    "cfo_stumble_markers": [
+      "let me see", "let me check", "give me a moment", "off the top of my head",
+      "I don't have that in front of me", "I'll have to get back to you",
+      "I don't recall the exact", "roughly, I believe", "approximately, I think"
+    ]
+  }
+}

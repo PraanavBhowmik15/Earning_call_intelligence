@@ -1,0 +1,75 @@
+COMPANY: NVDA (synthetic sample transcript — for demo only)
+QUARTER: Q2 2024
+CALL DATE: 2024-05-22
+FISCAL PERIOD: Fiscal Q1 2025
+
+================================================================================
+PREPARED REMARKS
+================================================================================
+
+[CEO: Jen Lin]
+Another record quarter. Data Center revenue was $22.6 billion, up 427 percent year-on-year, driven by Hopper and first-to-market demand for Blackwell. Our customers are building AI factories at unprecedented scale. Gaming revenue was $2.65 billion, up 18 percent year-on-year. Automotive revenue was $329 million, up 11 percent year-on-year, and Pro Visualization was $427 million.
+
+Blackwell samples are in customer hands. General availability is on schedule for the fourth calendar quarter. The product is the most complex we have ever built and we are pleased with the yield trajectory on our CoWoS-L packaging.
+
+[CFO: Colleen Kress]
+Total revenue was $26.0 billion, up 262 percent year-on-year and 18 percent sequentially. GAAP gross margin was 78.4 percent. Non-GAAP gross margin was 78.9 percent. Operating expenses grew 40 percent year-on-year. We returned $7.8 billion to shareholders.
+
+For Q2 we expect revenue of $28.0 billion, plus or minus two percent. GAAP and non-GAAP gross margins are expected to be 74.8 percent and 75.5 percent, reflecting the cost profile of Blackwell at ramp. We expect gross margins to return to the mid-to-high 70s exiting the year.
+
+================================================================================
+Q&A SESSION
+================================================================================
+
+[ANALYST: Stacy Rasgon, Bernstein]
+On the gross margin step-down to mid-70s — can you bridge that for us?
+
+[CFO: Colleen Kress]
+The step-down is driven by Blackwell mix at initial ramp. As yields mature and mix normalizes we expect to return to the mid-to-high 70s. There's nothing structural in the trajectory.
+
+[ANALYST: Vivek Arya, BofA]
+Blackwell — any specifics on the volume ramp in the second half?
+
+[CEO: Jen Lin]
+Blackwell will contribute several billion dollars of revenue in Q3 and significantly more in Q4. Demand is well in excess of supply. Every hyperscaler has committed to substantial deployments.
+
+[ANALYST: Timothy Arcuri, UBS]
+Is Blackwell on the originally planned schedule or has anything slipped?
+
+[CEO: Jen Lin]
+We are on track to ship production Blackwell in the fourth calendar quarter. We have made engineering changes to improve yield on CoWoS-L but the customer-facing schedule is unchanged.
+
+[ANALYST: Joseph Moore, Morgan Stanley]
+Some investors worry about hyperscaler capex digestion. What do you see?
+
+[CEO: Jen Lin]
+Hyperscaler AI capex continues to accelerate. The race to build out frontier training infrastructure is intensifying. We see multi-year commitments rather than cyclical ordering.
+
+[ANALYST: Harlan Sur, JPMorgan]
+On China — any update on the compliant products?
+
+[CFO: Colleen Kress]
+Compliant-product revenue in China grew sequentially. It remains a mid-single-digit percentage of Data Center. We continue to work closely with the US government on compliance.
+
+[ANALYST: Aaron Rakers, Wells Fargo]
+Networking run rate?
+
+[CEO: Jen Lin]
+Networking revenue is on track to exceed $10 billion annualized exiting the year. Spectrum-X is ramping with multiple Tier-1 cloud customers.
+
+[ANALYST: CJ Muse, Cantor]
+Sovereign AI — how big can that be?
+
+[CEO: Jen Lin]
+Sovereign AI will be a multi-billion-dollar opportunity this year alone. Countries are building their own AI infrastructure on their own language and data. We are engaged with more than a dozen national programs.
+
+[ANALYST: Matt Ramsay, TD Cowen]
+Longer-term Blackwell — any concerns about cooling, power, or rack-scale integration complexity slowing deployment?
+
+[CEO: Jen Lin]
+The rack-scale NVL72 is ready and shipping. Liquid cooling is being adopted by every major hyperscaler. Power delivery is a planning exercise for customers but not a gating factor at the scales we are discussing.
+
+[CEO: Jen Lin]
+Thank you everyone. Demand visibility remains strong. Blackwell is on schedule. The AI platform transition is accelerating.
+
+=== END OF TRANSCRIPT ===

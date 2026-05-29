@@ -1,0 +1,69 @@
+COMPANY: NVDA (synthetic sample transcript — for demo only)
+QUARTER: Q1 2024
+CALL DATE: 2024-02-21
+FISCAL PERIOD: Fiscal Q4 2024
+
+================================================================================
+PREPARED REMARKS
+================================================================================
+
+[CEO: Jen Lin]
+Thanks everyone for joining. We had a record quarter. Data Center revenue was $18.4 billion, up 409 percent year-on-year, driven by unprecedented demand for our Hopper GPU platform. We shipped well over a million H100s in the quarter and demand continues to outpace supply. Our new Blackwell architecture is on schedule and will begin shipping in the second half of this year. We expect Blackwell to be the fastest product ramp in our company's history.
+
+Gaming revenue was $2.87 billion, up 56 percent year-on-year. Professional Visualization was $463 million, up 105 percent. Auto was $281 million, down 4 percent sequentially but up 8 percent year-on-year.
+
+[CFO: Colleen Kress]
+Total revenue was $22.1 billion, up 265 percent year-on-year and up 22 percent sequentially. GAAP gross margin was 76.0 percent. Non-GAAP gross margin was 76.7 percent, a record. Operating expenses grew 13 percent year-on-year. We returned $2.8 billion to shareholders through share repurchases and cash dividends.
+
+For the second quarter, we expect revenue of $24 billion, plus or minus two percent. GAAP and non-GAAP gross margins are expected to be 76.4 percent and 77.0 percent respectively. Our guidance reflects strong and broadening demand across our Data Center platforms.
+
+================================================================================
+Q&A SESSION
+================================================================================
+
+[ANALYST: Stacy Rasgon, Bernstein]
+Congrats on the quarter. Can you talk about the sustainability of Data Center growth into the back half? Is there any digestion you're seeing at hyperscalers?
+
+[CEO: Jen Lin]
+No. We see strong demand across every hyperscaler, every enterprise vertical, and every geography. Hopper demand will continue to grow through the calendar year. Blackwell demand is already exceeding supply for the entire year. We are supply constrained, not demand constrained.
+
+[ANALYST: Vivek Arya, BofA]
+On gross margins — the 77 percent non-GAAP guide is a record. What's the trajectory from here?
+
+[CFO: Colleen Kress]
+We expect gross margins to remain in the mid-70s for the remainder of the year. Product mix toward Data Center and pricing on our highest-value platforms are tailwinds. As Blackwell ramps in Q3 and Q4, we'll see some mix impact but we are confident in sustained strong gross margins.
+
+[ANALYST: Timothy Arcuri, UBS]
+Can you quantify Blackwell orders versus Hopper at the same point in the cycle?
+
+[CEO: Jen Lin]
+Blackwell demand is multiples of Hopper at the same stage. Hyperscalers have given us detailed capacity commitments through 2025. We are scaling supply aggressively with TSMC, CoWoS packaging partners, and our memory suppliers.
+
+[ANALYST: Joseph Moore, Morgan Stanley]
+Any exposure to China Data Center that we should be aware of on the export controls?
+
+[CFO: Colleen Kress]
+Our China Data Center business declined significantly after October 2023 restrictions. We've begun shipping compliant products and those are ramping. China was a mid-single-digit percentage of Data Center revenue this quarter. We have clear visibility into the compliant-product ramp and are confident in the trajectory.
+
+[ANALYST: Harlan Sur, JPMorgan]
+On supply — you said supply constrained. When does that ease?
+
+[CEO: Jen Lin]
+We are adding capacity every quarter. Supply will remain tight through 2024 and 2025. Our partners are executing extremely well and we are confident in the ramp.
+
+[ANALYST: Aaron Rakers, Wells Fargo]
+Networking — InfiniBand vs. Ethernet. Spectrum-X traction?
+
+[CEO: Jen Lin]
+Spectrum-X is ramping with multiple hyperscalers and will contribute meaningfully to networking revenue this year. InfiniBand remains the standard for large-scale training clusters. We expect networking to exceed $10 billion in annual run rate exiting the year.
+
+[ANALYST: CJ Muse, Cantor]
+Operating margin leverage at these revenue levels — how do you think about opex growth?
+
+[CFO: Colleen Kress]
+We will invest aggressively in R&D and go-to-market to support the platform expansion. We expect opex to grow high-teens to low-20s percent this year. Operating margins will remain strong given the gross-margin profile.
+
+[CEO: Jen Lin]
+Thank you everyone. We are at the beginning of a generational platform transition to accelerated computing. We have clear visibility, strong customer commitments, and the best product roadmap in the industry. See you next quarter.
+
+=== END OF TRANSCRIPT ===

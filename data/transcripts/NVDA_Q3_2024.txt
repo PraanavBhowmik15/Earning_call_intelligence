@@ -1,0 +1,75 @@
+COMPANY: NVDA (synthetic sample transcript — for demo only)
+QUARTER: Q3 2024
+CALL DATE: 2024-08-28
+FISCAL PERIOD: Fiscal Q2 2025
+
+================================================================================
+PREPARED REMARKS
+================================================================================
+
+[CEO: Jen Lin]
+Another strong quarter. Data Center revenue was $26.3 billion, up 154 percent year-on-year. We are working through the Blackwell ramp. We have made a mask change on Blackwell to improve production yields. The engineering work is behind us. We are shipping Blackwell samples to partners now and are on schedule for meaningful production revenue in the fourth calendar quarter.
+
+Gaming revenue was $2.88 billion, up 16 percent year-on-year. Automotive was $346 million, up 37 percent year-on-year.
+
+[CFO: Colleen Kress]
+Total revenue was $30.0 billion, up 122 percent year-on-year. GAAP gross margin was 75.1 percent. Non-GAAP gross margin was 75.7 percent. For the third quarter, we expect revenue of $32.5 billion, plus or minus two percent. GAAP and non-GAAP gross margins are expected to be 74.4 percent and 75.0 percent. We expect to grow sequentially in Q4 as Blackwell ramps.
+
+We are not guiding to a specific gross margin exit rate this year given the product ramp dynamics. We do expect gross margins to stabilize in the mid-70s.
+
+================================================================================
+Q&A SESSION
+================================================================================
+
+[ANALYST: Stacy Rasgon, Bernstein]
+The mask change on Blackwell — can you characterize the impact on the Q4 ramp? Was that already in your prior guide?
+
+[CEO: Jen Lin]
+We feel good about where we are. The mask change is behind us. We expect Blackwell to contribute several billion dollars of revenue in Q4. The ramp is on track.
+
+[ANALYST: Vivek Arya, BofA]
+On gross margins — the prior commentary was mid-to-high 70s exiting the year. Now you're saying stabilize in the mid-70s. Is that a change?
+
+[CFO: Colleen Kress]
+I'd characterize it as us wanting to be prudent given the pace of the Blackwell ramp. Directionally we continue to expect margins to improve as yields mature. We're not going to provide a specific exit-rate number today.
+
+[ANALYST: Timothy Arcuri, UBS]
+What gives you confidence that Blackwell yield improvements will flow through to the margin profile you previously indicated?
+
+[CEO: Jen Lin]
+The engineering team has done excellent work. Yields are improving every week. We're comfortable with where we are.
+
+[ANALYST: Joseph Moore, Morgan Stanley]
+Some large customers have publicly said they're evaluating their 2025 AI capex growth rate. Are you seeing any change in tone in customer conversations?
+
+[CEO: Jen Lin]
+Demand remains extraordinary. Hyperscalers are committing to multi-year deployments. We see no change in the tone of customer conversations.
+
+[ANALYST: Harlan Sur, JPMorgan]
+On China compliant products — the contribution last quarter was mid-single-digits. Is that stable?
+
+[CFO: Colleen Kress]
+Roughly in that range. We'll have more to say as the year progresses. We don't break out China precisely.
+
+[ANALYST: Aaron Rakers, Wells Fargo]
+Networking — still on pace for $10 billion annualized exiting the year?
+
+[CEO: Jen Lin]
+Networking is tracking well. The exact annualized number will depend on how Q4 plays out. We feel good about the trajectory.
+
+[ANALYST: CJ Muse, Cantor]
+Can you help us think about Blackwell's contribution as a percentage of Data Center revenue in Q4?
+
+[CEO: Jen Lin]
+I'd rather not break that out. What I would say is that Blackwell will be a meaningful contributor and Hopper will continue to ship at strong volumes. We think about the overall Data Center revenue.
+
+[ANALYST: Matt Ramsay, TD Cowen]
+On hyperscaler capex — you've been saying acceleration. Any view on calendar 2025 growth rates?
+
+[CEO: Jen Lin]
+We're encouraged by what we hear from our customers. 2025 will be a strong growth year. I don't want to put a specific number on it today.
+
+[CEO: Jen Lin]
+Thank you everyone. We are managing through a product transition. Demand remains very strong. Blackwell is on schedule for meaningful Q4 revenue.
+
+=== END OF TRANSCRIPT ===

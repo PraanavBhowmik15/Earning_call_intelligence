@@ -1,0 +1,86 @@
+COMPANY: NVDA (synthetic sample transcript — for demo only)
+QUARTER: Q4 2024
+CALL DATE: 2024-11-20
+FISCAL PERIOD: Fiscal Q3 2025
+
+================================================================================
+PREPARED REMARKS
+================================================================================
+
+[CEO: Jen Lin]
+We had another record quarter. Data Center revenue was $30.8 billion, up 112 percent year-on-year. Hopper demand remained strong. Blackwell began shipping in volume at the end of the quarter and we expect a meaningful step-up in Q4. We are working through the typical challenges of a major new product ramp. The engineering team has done excellent work and we feel good about where we are.
+
+Gaming revenue was $3.28 billion, up 15 percent year-on-year. Automotive was $449 million, up 72 percent year-on-year.
+
+[CFO: Colleen Kress]
+Total revenue was $35.1 billion, up 94 percent year-on-year. GAAP gross margin was 74.6 percent. Non-GAAP gross margin was 75.0 percent. Operating expenses grew 44 percent year-on-year. We returned $11.2 billion to shareholders.
+
+For the fourth quarter we expect revenue of $37.5 billion, plus or minus two percent. That is below some investor expectations. The guide reflects the cost profile of the Blackwell ramp and supply-chain constraints in CoWoS packaging capacity. GAAP and non-GAAP gross margins are expected to be 73.0 percent and 73.5 percent.
+
+We continue to expect gross margins to improve as Blackwell yields mature. Let me — let me just — the path back to the mid-70s, roughly, we believe is a several-quarter journey. We'll have more color next quarter.
+
+================================================================================
+Q&A SESSION
+================================================================================
+
+[ANALYST: Stacy Rasgon, Bernstein]
+The Q4 guide is below where we were. Can you walk us through what changed?
+
+[CEO: Jen Lin]
+Thanks for the question. We feel great about the demand environment. The guide reflects our best view of what we can ship given CoWoS constraints and the pace of the Blackwell ramp. Demand is well in excess of supply.
+
+[CFO: Colleen Kress]
+I'd add that the cost profile of Blackwell at initial ramp is meaningful. We'll work through that over the coming quarters.
+
+[ANALYST: Vivek Arya, BofA]
+Gross margins — 73.5 non-GAAP is a notable step-down from the mid-to-high 70s previously communicated. Beyond the initial ramp costs, is there anything structural?
+
+[CFO: Colleen Kress]
+That's a great question. The way I would characterize it is — we are at the early part of a significant product transition. Cost absorption will improve. We are not prepared to commit to a specific exit-rate today. Directionally we believe margins improve from here.
+
+[ANALYST: Timothy Arcuri, UBS]
+Some public data suggests one large hyperscaler has rephased some of its Blackwell orders into next year. True?
+
+[CEO: Jen Lin]
+I'm not going to comment on individual customer purchase patterns. What I would say is the total demand from the hyperscaler customer base remains extraordinary. Timing within any given quarter can vary. We see multi-year commitment.
+
+[ANALYST: Joseph Moore, Morgan Stanley]
+On hyperscaler capex for 2025 — some of the commentary from your customers has been more measured. Are you sensing any change in the pace of build-outs?
+
+[CEO: Jen Lin]
+The conversations we have with customers remain very constructive. I think there's always some variation in how capex is deployed within a calendar year. We feel good about 2025.
+
+[ANALYST: Harlan Sur, JPMorgan]
+On China compliant products — the revenue contribution seems to be flattening. Can you give us a sense of where that goes from here?
+
+[CFO: Colleen Kress]
+We don't break out China precisely. It remains a low-to-mid-single-digit percentage. We'll have more to say going forward.
+
+[ANALYST: Aaron Rakers, Wells Fargo]
+Networking — are we still on pace for $10 billion annualized exiting the year?
+
+[CEO: Jen Lin]
+Networking is tracking well. The exact annualized figure depends on mix and timing. We'll have a clearer number to share next quarter.
+
+[ANALYST: CJ Muse, Cantor]
+Blackwell contribution in Q4 as a percentage of Data Center?
+
+[CEO: Jen Lin]
+I'd rather not break it out specifically. It will be material and growing sequentially.
+
+[ANALYST: Matt Ramsay, TD Cowen]
+Cooling, power, rack-scale — are you hearing from customers about deployment friction?
+
+[CEO: Jen Lin]
+Deploying the NVL72 at scale requires planning. Customers are making those investments. I'd say it's a factor in the pace of the ramp but not a gating item over the medium term.
+
+[ANALYST: Ben Reitzes, Melius]
+On sovereign AI — you've talked about multi-billion-dollar contribution. Is that still on track for this fiscal year?
+
+[CEO: Jen Lin]
+Sovereign AI is progressing. The pipeline is strong. Timing of awards can vary. We feel good about the multi-year trajectory.
+
+[CEO: Jen Lin]
+Thank you everyone. We are in the middle of a significant platform transition. We believe the long-term opportunity is extraordinary. We appreciate your patience as we work through the Blackwell ramp.
+
+=== END OF TRANSCRIPT ===
