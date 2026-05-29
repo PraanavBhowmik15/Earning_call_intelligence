@@ -26,5 +26,10 @@ yfinance>=0.2.40
 # Audio download (YouTube, Brightcove, Vimeo, and most IR webcasts)
 yt-dlp>=2024.1.0
 
+# Web API
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
 # Optional: FAISS for larger-scale RAG. We ship a numpy fallback so it's optional.
 # faiss-cpu>=1.8.0
