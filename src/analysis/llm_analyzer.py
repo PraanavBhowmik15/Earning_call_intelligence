@@ -66,6 +66,9 @@ class LLMAnalysis:
             "evasion_flags": self.evasion_flags[:10],
             "rationale": self.rationale,
             "source": self.source,
+            # UI-facing aliases
+            "summary": self.rationale,
+            "key_phrases": (self.hedging_flags + self.evasion_flags)[:10],
         }
 
 

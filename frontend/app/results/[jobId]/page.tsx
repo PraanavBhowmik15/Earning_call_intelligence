@@ -243,16 +243,16 @@ export default function ResultsPage() {
           )}
 
           {/* Flagged Q&A */}
-          {signal && signal.flagged_qa.length > 0 && (
+          {signal && (signal.flagged_qa?.length ?? 0) > 0 && (
             <Card>
               <CardHeader className="py-3 px-4 border-b">
                 <CardTitle className="text-sm font-medium text-gray-600 flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 text-amber-500" />
-                  Flagged Q&A ({signal.flagged_qa.length})
+                  Flagged Q&A ({signal.flagged_qa?.length ?? 0})
                 </CardTitle>
               </CardHeader>
               <CardContent className="py-3 space-y-3 max-h-64 overflow-y-auto">
-                {signal.flagged_qa.map((qa, i) => (
+                {(signal.flagged_qa ?? []).map((qa, i) => (
                   <div key={i} className="p-3 rounded-lg bg-amber-50 border border-amber-100 text-sm space-y-1">
                     <p className="font-medium text-gray-800">{qa.analyst}: <span className="font-normal italic text-gray-600">{qa.question}</span></p>
                     <p className="text-gray-600 text-xs line-clamp-2">{qa.answer}</p>
@@ -273,10 +273,10 @@ export default function ResultsPage() {
                 <CardTitle className="text-sm font-medium text-gray-600">LLM Synthesis</CardTitle>
               </CardHeader>
               <CardContent className="py-4">
-                <p className="text-sm text-gray-700 leading-relaxed">{signal.llm.summary}</p>
-                {signal.llm.key_phrases.length > 0 && (
+                <p className="text-sm text-gray-700 leading-relaxed">{signal.llm.summary ?? signal.llm.rationale}</p>
+                {(signal.llm.key_phrases?.length ?? 0) > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-3">
-                    {signal.llm.key_phrases.map((p, i) => (
+                    {(signal.llm.key_phrases ?? []).map((p, i) => (
                       <Badge key={i} variant="secondary" className="text-xs">{p}</Badge>
                     ))}
                   </div>

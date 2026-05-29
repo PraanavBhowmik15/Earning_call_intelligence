@@ -51,6 +51,11 @@ export interface CrossQuarterExample {
 export interface LLMResult {
   confidence: number;
   sentiment_shift: number;
+  rationale: string;
+  source: string;
+  hedging_flags: string[];
+  evasion_flags: string[];
+  // UI-facing aliases added by to_dict()
   summary: string;
   key_phrases: string[];
 }

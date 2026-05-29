@@ -4,94 +4,135 @@
 
 Retail investors read earnings summaries 24 hours after the call. Institutions have analysts on the call in real time. **This project closes that gap.**
 
-It ingests live earnings call transcripts, detects management tone shifts vs. prior quarters, flags hedging language, evasive answers to analyst questions, and CFO stumbles — and generates a tradable signal during the call, before the market fully prices it in.
+It ingests live earnings call audio (YouTube, IR webcasts, or uploaded files), transcribes via Whisper, detects management tone shifts vs. prior quarters, flags hedging language and evasive Q&A answers — and generates an explainable signal during the call, before the market fully prices it in.
 
 ---
 
-## What it does
+## Quick Start (Web UI)
 
-1. **Real-time transcript ingestion** — Whisper API for live audio, Seeking Alpha scraper for post-call transcripts, and a streaming simulator for offline demos.
-2. **Cross-quarter semantic comparison** — a lightweight RAG layer embeds every prior-quarter paragraph and retrieves the closest match, so tone shifts become *explainable*: "last quarter mgmt said X, this quarter they're saying Y."
-3. **Tone / sentiment shift detection with explainability** — rule-based hedging detection (≈180-phrase lexicon), evasive-Q&A classification, and a Claude-backed synthesizer that scores confidence with citations.
-4. **LLM + quant signal fusion** — NLP features are fused into a composite sentiment score, mapped through a linear price-impact model, and backtested against real post-call price moves via `yfinance`.
+The fastest way to use the project is through the web dashboard.
+
+### 1. Install prerequisites
+
+```bash
+# Python dependencies
+pip install -r requirements.txt
+
+# Node.js dependencies (requires Node 18+)
+cd frontend && npm install && cd ..
+```
+
+### 2. Configure API keys
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and add your keys:
+
+```
+OPENAI_API_KEY=sk-...        # required for Whisper transcription
+ANTHROPIC_API_KEY=sk-ant-... # optional — enables Claude LLM synthesis
+```
+
+> The app runs without any keys using the rule-based fallback and offline demo mode. Keys unlock live Whisper transcription and Claude-powered synthesis.
+
+Also install **ffmpeg** (required for audio chunking):
+
+```powershell
+winget install ffmpeg   # Windows
+```
+
+### 3. Launch both servers
+
+```powershell
+.\start.ps1
+```
+
+This opens two terminal windows and starts:
+- **Backend** → `http://localhost:8000` (FastAPI)
+- **Frontend** → `http://localhost:3000` (Next.js)
+
+Then open **http://localhost:3000** in your browser.
+
+---
+
+## Web UI
+
+### Analyze page
+
+Paste any YouTube or IR webcast URL, enter the ticker and quarter, and click **Analyze Call**. Or switch to the **Upload File** tab to upload a local MP3/WAV/M4A.
+
+![Analyze page — URL input form with ticker, quarter, and LLM toggle]
+
+### Live Results page
+
+As Whisper transcribes the audio chunk-by-chunk, the dashboard updates in real time:
+
+- **Live Transcript Feed** — every 30-second chunk appears as it is transcribed, labeled with timestamp, section (prepared / Q&A), and inferred speaker role
+- **Composite Signal gauge** — a radial dial from -1 (Bearish) to +1 (Bullish), updated after every 5 chunks
+- **Feature Breakdown** — horizontal bar chart for tone, certainty, hedging, evasion, semantic drift, and LLM scores
+- **Flagged Q&A** — analyst questions that triggered high evasion scores, with an evasion percentage bar
+- **LLM Synthesis** — Claude's one-paragraph summary and key phrases (if `ANTHROPIC_API_KEY` is set)
+
+### History page
+
+All past analyses are listed with ticker, quarter, and composite signal. Click any entry to revisit its results.
+
+---
+
+## CLI (alternative to the UI)
+
+```bash
+# Analyze a YouTube or webcast URL (download + transcribe + score)
+python main.py url "https://youtube.com/watch?v=..." --ticker NVDA --quarter Q1_2025 --run-llm
+
+# Analyze a local audio file
+python main.py transcribe path/to/call.mp3 --ticker NVDA --quarter Q1_2025
+
+# Score a text transcript file (no audio needed)
+python main.py score data/transcripts/NVDA_Q4_2024.txt
+
+# Stream a stored transcript as a simulated live call
+python main.py live --ticker NVDA --quarter Q4_2024
+
+# Run the full end-to-end demo on included synthetic transcripts
+python main.py demo
+```
+
+---
 
 ## Architecture
 
 ```
-              ┌─────────────────────┐
-audio feed ──▶│  Whisper API        │──┐
-              └─────────────────────┘  │
-              ┌─────────────────────┐  │   ┌──────────────────────┐
-SA scrape  ──▶│  Seeking Alpha      │──┼──▶│  Streaming ingest     │
-              └─────────────────────┘  │   └──────────┬───────────┘
-              ┌─────────────────────┐  │              │
-sim file   ──▶│  Simulator (demo)   │──┘              │
-              └─────────────────────┘                 ▼
-                        ┌──────────────────────────────────────────┐
+              ┌──────────────────────┐
+YouTube/URL ──▶│  yt-dlp downloader   │──┐
+              └──────────────────────┘  │
+              ┌──────────────────────┐  │   ┌─────────────────────┐
+Audio file ───▶│  Whisper API chunks  │──┼──▶│  FastAPI (SSE)       │
+              └──────────────────────┘  │   └──────────┬──────────┘
+              ┌──────────────────────┐  │              │
+Text file ────▶│  Transcript parser   │──┘              ▼
+              └──────────────────────┘       Next.js dashboard
+                                                       │
+                        ┌──────────────────────────────▼──────────┐
                         │           Analysis layer                 │
-                        │                                          │
-                        │   hedging   evasion   tone   LLM synth   │
-                        │   detector  detector  score  (Claude)    │
+                        │  hedging  evasion  tone  LLM (Claude)   │
                         └──────────────────────┬───────────────────┘
                                                │
                         ┌──────────────────────▼───────────────────┐
                         │   Cross-quarter RAG                      │
-                        │   embeddings + FAISS-style store         │
+                        │   numpy vector store + cosine search     │
                         │   retrieves prior-quarter analogues      │
                         └──────────────────────┬───────────────────┘
                                                │
                         ┌──────────────────────▼───────────────────┐
                         │   Signal generator + price-impact model  │
-                        │   composite score → basis-point forecast │
-                        │   backtest vs yfinance post-call moves   │
+                        │   composite score ∈ [-1, +1]            │
                         └──────────────────────────────────────────┘
 ```
 
-## Setup
-
-```bash
-pip install -r requirements.txt
-cp .env.example .env           # add your ANTHROPIC_API_KEY and OPENAI_API_KEY if you have them
-```
-
-The project runs **without any API keys** using the rule-based fallback and the included synthetic transcripts. Add keys to unlock live Whisper transcription and Claude-powered synthesis.
-
-## Quick start
-
-```bash
-# Full end-to-end demo on the included synthetic NVDA transcripts
-python scripts/run_demo.py
-
-# Simulate a live call (streams a transcript chunk-by-chunk, emits signals)
-python scripts/simulate_live_call.py --ticker NVDA --quarter Q4_2025
-
-# Pull a real post-call price move backtest via yfinance
-python scripts/run_demo.py --backtest-live
-```
-
-## Project layout
-
-```
-earnings-call-intelligence/
-├── README.md
-├── requirements.txt
-├── .env.example
-├── config/
-│   └── settings.py
-├── src/
-│   ├── ingestion/          # whisper, seeking_alpha, simulator
-│   ├── analysis/           # hedging, evasion, tone, llm synthesizer
-│   ├── rag/                # embeddings, vector store, cross-quarter
-│   ├── signal/             # signal generator, price-impact model
-│   ├── backtest/           # yfinance backtest
-│   └── utils/
-├── data/
-│   ├── transcripts/        # synthetic sample transcripts (NVDA Q1-Q4 2024, Q1 2025)
-│   └── hedging_phrases.json
-└── scripts/
-    ├── run_demo.py
-    └── simulate_live_call.py
-```
+---
 
 ## How the signal works
 
@@ -99,27 +140,81 @@ For every paragraph spoken on the call we compute:
 
 | Feature | Range | Source |
 |---|---|---|
-| `hedging_density` | 0 – 1 | phrases per 100 words from a 180-phrase lexicon |
-| `evasion_score` | 0 – 1 | rule-based + LLM classifier on Q&A pairs |
-| `tone_delta` | -1 – +1 | cosine similarity of sentiment vector vs. same speaker, prior quarter |
-| `semantic_drift` | 0 – 1 | average embedding distance from closest prior-quarter paragraphs |
+| `tone` | -1 – +1 | sentiment vector vs. same speaker, prior quarter |
+| `certainty` | 0 – 1 | certainty word density |
+| `hedging` | 0 – 1 | phrases per 100 words from a 180-phrase lexicon |
+| `evasion` | 0 – 1 | rule-based + LLM classifier on Q&A pairs |
+| `semantic_drift` | 0 – 1 | avg embedding distance from prior-quarter paragraphs |
 | `llm_confidence` | -1 – +1 | Claude-scored composite with 1-sentence rationale |
 
-These fuse into a `composite_signal ∈ [-1, +1]` which the price-impact model maps to an expected post-call move in basis points. See `src/signal/price_model.py`.
+These fuse into `composite_signal ∈ [-1, +1]` which maps to an expected post-call move in basis points. See [src/signal/generator.py](src/signal/generator.py) and [src/signal/price_model.py](src/signal/price_model.py).
+
+---
+
+## Project layout
+
+```
+earnings-call-intelligence/
+├── start.ps1               ← launch both servers at once
+├── main.py                 ← CLI entry point
+├── requirements.txt
+├── .env.example
+│
+├── api/
+│   └── server.py           ← FastAPI backend (SSE streaming, job store)
+│
+├── frontend/               ← Next.js 16 + Tailwind + shadcn/ui
+│   ├── app/
+│   │   ├── page.tsx        ← Analyze page (URL / file upload)
+│   │   ├── results/[jobId] ← Live results dashboard
+│   │   └── history/        ← Past analyses
+│   └── lib/api.ts          ← API client + TypeScript types
+│
+├── config/
+│   └── settings.py
+│
+├── src/
+│   ├── ingestion/
+│   │   ├── audio_downloader.py   ← yt-dlp wrapper
+│   │   ├── whisper_transcriber.py
+│   │   ├── seeking_alpha.py
+│   │   └── simulator.py
+│   ├── analysis/           ← hedging, evasion, tone, LLM synthesizer
+│   ├── rag/                ← embeddings, numpy vector store, cross-quarter
+│   ├── signal/             ← generator, price-impact model
+│   ├── backtest/
+│   └── utils/
+│
+├── data/
+│   ├── transcripts/        ← sample NVDA Q1–Q4 2024 transcripts
+│   ├── audio/              ← downloaded audio files (git-ignored)
+│   └── hedging_phrases.json
+│
+└── scripts/
+    ├── run_demo.py
+    └── simulate_live_call.py
+```
+
+---
 
 ## Running without internet
 
-All NLP components (hedging detector, evasion detector, tone analyzer, RAG with the hashing-embedder fallback, and the rule-based LLM fallback) run fully offline. Only two parts require network:
+All NLP components run fully offline (hedging detector, evasion, tone, numpy RAG, rule-based LLM fallback). Only these require network:
 
-- `--backtest-live` (pulls prices via `yfinance`)
-- `ANTHROPIC_API_KEY` set (routes the final synthesis through Claude instead of the rule-based fallback)
-- `OPENAI_API_KEY` set and using the Whisper transcriber on real audio
+| Feature | Requires |
+|---|---|
+| Live audio transcription | `OPENAI_API_KEY` + ffmpeg |
+| URL download | yt-dlp + ffmpeg |
+| LLM synthesis | `ANTHROPIC_API_KEY` |
+| Live price backtest | `yfinance` (public API) |
 
-The demo prints the embedding backend (`sentence-transformers` or `hashing`) on startup so you know which path is active.
+---
 
-## Notes on the sample transcripts
+## Sample transcripts
 
-The transcripts in `data/transcripts/` are **synthetic** — they mimic the linguistic patterns of real earnings calls (prepared remarks + Q&A structure, CFO/CEO speaker turns, analyst questions) but the numbers and executive quotes are fabricated for demo purposes. This avoids copyright concerns and lets us inject specific patterns (a CFO hedge in Q3, a tone shift in Q4) so the detectors have something to find.
+The transcripts in `data/transcripts/` are **synthetic** — they mimic real earnings call structure (prepared remarks + Q&A, CFO/CEO turns, analyst questions) but the numbers and quotes are fabricated. This avoids copyright issues and lets us inject specific patterns (a CFO hedge in Q3, a tone shift in Q4) for the detectors to find.
+
+---
 
 ## License
 
